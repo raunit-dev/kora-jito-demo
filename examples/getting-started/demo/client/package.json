@@ -5,6 +5,7 @@
   "scripts": {
     "start": "tsx src/quick-start.ts",
     "full-demo": "tsx src/full-demo.ts",
+    "jito-demo": "tsx src/jito-demo.ts",
     "init-env": "tsx src/setup.ts"
   },
   "keywords": [
@@ -24,6 +25,7 @@
     "@solana/assertions": "^2.3.0",
     "@solana/kit": "^2.3.0",
     "@solana/transaction-confirmation": "^2.3.0",
+    "@solana/web3.js": "^1.95.5",
     "dotenv": "^17.2.0"
   },
   "devDependencies": {

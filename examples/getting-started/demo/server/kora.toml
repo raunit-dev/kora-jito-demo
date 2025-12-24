@@ -22,7 +22,7 @@ get_payer_signer = true
 [validation]
 max_allowed_lamports = 2500000
 max_signatures = 10
-price_source = "Mock"
+price_source = "Mock"  # Use Mock for devnet (Jupiter only works on mainnet)
 allowed_programs = [
     "11111111111111111111111111111111",             # System Program
     "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",  # Token Program
@@ -32,10 +32,10 @@ allowed_programs = [
     "ComputeBudget111111111111111111111111111111",  # Compute Budget Program
 ]
 allowed_tokens = [
-    "9BgeTKqmFsPVnfYscfM6NvsgmZxei7XfdciShQ6D3bxJ", # Update this based on the USDC_LOCAL_KEY public key comment in your .env
+    "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU", # Devnet USDC
 ]
 allowed_spl_paid_tokens = [
-    "9BgeTKqmFsPVnfYscfM6NvsgmZxei7XfdciShQ6D3bxJ", # Update this based on the USDC_LOCAL_KEY public key comment in your .env
+    "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU", # Devnet USDC
 ]
 
 disallowed_accounts = [
@@ -85,8 +85,9 @@ allow_freeze_account = true
 allow_thaw_account = true
 
 [validation.price]
-type = "margin" # free / margin / fixed
-margin = 0.1    # Default margin (10%) for paid transaction validation
+type = "free"  # Using free for testing (no USDC fee required)
+# type = "margin"
+# margin = 0.1
 
 
 [validation.token2022]

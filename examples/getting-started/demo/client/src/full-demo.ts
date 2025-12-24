@@ -35,8 +35,8 @@ const CONFIG = {
   computeUnitLimit: 200_000,
   computeUnitPrice: 1_000_000n as MicroLamports,
   transactionVersion: 0,
-  solanaRpcUrl: "http://127.0.0.1:8899",
-  solanaWsUrl: "ws://127.0.0.1:8900",
+  solanaRpcUrl: "https://api.devnet.solana.com",
+  solanaWsUrl: "wss://api.devnet.solana.com",
   koraRpcUrl: "http://localhost:8080/",
 };
 
@@ -99,7 +99,7 @@ async function createInstructions(
 
   // Create token transfer (will initialize ATA if needed)
   const transferTokens = await client.transferTransaction({
-    amount: 10_000_000, // 10 USDC (6 decimals)
+    amount: 100, // 1 USDC (6 decimals)
     token: paymentToken,
     source: testSenderKeypair.address,
     destination: destinationKeypair.address, // todo replace with a generated address to test ata creation
